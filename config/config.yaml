@@ -1,0 +1,23 @@
+paths:
+  input_dir: "data/raw"
+  output_dir: "outputs"
+  log_file: "logs/pipeline.log"
+
+preprocessing:
+  resize_max_width: 1600
+  denoise: true
+  thresholding: "otsu"
+
+ocr:
+  engine: "tesseract"
+  language: "eng"
+  psm: 6
+  oem: 3
+  min_confidence: 40
+
+database:
+  sqlite_path: "outputs/db/ocr_pipeline.db"
+
+run:
+  max_files: 50
+  save_intermediate: true
